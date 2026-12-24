@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عروض ورش عنيزة</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="اكتب طلبك ومقاسك مرة وحدة، وورش عنيزة تعطيك عروضها وتختار منها.">
+<meta property="og:title" content="عروض ورش عنيزة"><meta property="og:description" content="اكتب طلبك مرة وحدة، وقارن بين عروض الورش. مجانًا للعميل.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0d1f26;--mut:#51666f;--band:#0c4154;--line:#ccd8dc;--soft:#e8f3f6;--hot:#ff8433}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.25}h2{font-size:21px;margin-bottom:12px}.w{max-width:640px;margin:auto;padding:0 16px}section{padding:26px 0 0}
+.ck{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:16px;color:var(--ink)}.ck input{width:24px;min-height:24px;flex:none}input:disabled{opacity:.45}
+input,select{font:16px Alexandria,Tahoma,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px;width:100%;min-height:48px}
+button,.btn{font:600 16px Alexandria,Tahoma,sans-serif;min-height:50px;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--soft);color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%}
+.hot{background:var(--hot);color:#1d0d00}button:disabled,.off{opacity:.5;pointer-events:none}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label{font-size:14px;color:var(--mut)}.mut{color:var(--mut);font-size:14px}[hidden]{display:none!important}
+.note{background:#ffe3cc;color:#4a2000;font-size:14px;padding:9px 0}.top{background:var(--band);color:#fff;padding:24px 0}.top p{color:#cfe6ed;margin-top:6px}
+#kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#kinds button{flex-direction:column;padding:10px 4px;font-size:14px;border:2px solid transparent}#kinds button[aria-pressed=true]{border-color:var(--band);background:#fff}#kinds svg{width:44px;height:44px}
+#pic{display:block;width:100%;height:210px;background:var(--soft);border-radius:12px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g input{text-align:center}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0}.pr b{font-size:34px;line-height:1.2;white-space:nowrap}
+.c{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.c button{width:auto;flex:none;padding:8px 12px;min-height:44px}
+.st{display:grid;gap:12px}.cta{background:var(--band);color:#fff;margin-top:34px;padding:26px 0 34px}.cta p{color:#cfe6ed;margin:8px 0 14px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}.bar b{font-size:17px}.bar button{width:auto;min-height:44px;padding:6px 14px}
+.head{background:var(--band);color:#fff}.head .bar button{background:#1b566b;color:#fff}.hero{padding:14px 0 24px}.hero p{color:#cfe6ed;margin-top:6px}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}.card.win{border-color:#1d7a46;background:#eefaf2}.tag{display:inline-block;border-radius:8px;padding:2px 10px;font-size:14px;background:var(--soft)}.tag.g{background:#d5f2df;color:#0d5229}.tag.o{background:#ffe3cc;color:#6b2d00}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.big{font-size:26px;font-weight:700;white-space:nowrap}.it{display:flex;gap:12px;align-items:center;padding:8px 0}.it svg{flex:none}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.err{color:#a83a00;font-weight:600;font-size:15px;min-height:24px}.link{background:none;min-height:44px;width:auto;padding:6px;text-decoration:underline;font-weight:400;font-size:15px}.stack>*+*{margin-top:12px}h3{font-size:18px;margin:0 0 6px}.foot{padding:30px 16px 40px;font-size:14px;color:var(--mut)}.foot a{color:inherit}summary{cursor:pointer;min-height:44px;padding:8px 0}
+</style></head><body>
+<div class="note"><div class="w">نسخة تجريبية في عنيزة</div></div>
+<div class="head"><div class="w"><div class="bar"><b>عروض ورش عنيزة</b><span id="nav"></span></div>
+<div class="hero" id="hero"><h1>اطلب مرة، وتجيك عروض الورش</h1><p>حدادة وأبواب ومظلات وألمنيوم. اكتب مقاسك، والورش تعطيك أسعارها هنا، وتختار اللي يناسبك. مجانًا.</p></div></div></div>
+<main class="w"><div id="msg" role="status" class="err" style="padding-top:12px"></div>
+<div id="cust" hidden><section><h2>وش تبي؟</h2><div id="kinds"></div></section>
+<section><h2>المقاس بالسنتيمتر</h2><svg id="pic" role="img" aria-label="رسم المنتج على المقاس"></svg>
+<div class="g"><label>العرض<input id="wd" inputmode="decimal"></label><label>الارتفاع<input id="ht" inputmode="decimal"></label><label>العدد<input id="n" inputmode="numeric" value="1"></label></div>
+<label class="ck"><input type="checkbox" id="unk">ما أعرف المقاس، أبي أحد يجي يقيس</label>
+<label style="display:block;margin-top:10px">النوع<select id="opt"></select></label><p id="how" class="mut" role="status" style="margin:10px 0"></p><button id="add">أضف للطلب</button></section>
+<section id="order" hidden><h2>طلبك</h2><div id="cart"></div><div class="st" style="margin-top:14px"><label>الحي في عنيزة<input id="hood" maxlength="60"></label><label>متى تبيه؟<select id="when"><option>بأقرب وقت</option><option>خلال شهر</option><option>أقارن أسعار بس</option></select></label><label>ملاحظات (اللون، السماكة، الدور)<input id="note" maxlength="300"></label><button class="hot" id="post">انشر الطلب للورش</button><p class="mut">الورش تشوف الطلب بدون اسمك ورقمك. رقمك يوصل بس للورشة اللي تختارها.</p></div></section></div>
+<div id="app"></div></main>
+<div class="w foot">نستخدم رقمك لحسابك وطلباتك فقط، وتقدر تحذف حسابك متى ما بغيت. الاتفاق والدفع بينك وبين الورشة مباشرة.<br>للمساعدة واتساب <bdi style="white-space:nowrap">055 304 0516</bdi></div>
+<script>{
+const K=[
+ {name:'باب حديد',art:'idoor',d:[110,220],opts:['باب داخلي','باب خارجي','باب كراج','ما أدري، انصحوني']},
+ {name:'حماية شباك',art:'guard',d:[120,150],opts:['حديد سادة','حديد مشغول','ما أدري، انصحوني']},
+ {name:'درابزين',art:'rail',d:[400,100],opts:['حديد','ستيل','ألمنيوم','زجاج','ما أدري، انصحوني']},
+ {name:'مظلة',art:'shade',d:[500,300],opts:['مظلة سيارة','مظلة حوش','ما أدري، انصحوني']},
+ {name:'ساتر',art:'fence',d:[400,180],opts:['حديد','قماش','شرائح','ما أدري، انصحوني']},
+ {name:'درج حديد',art:'steps',d:[300,300],opts:['مستقيم','حلزوني','ما أدري، انصحوني']},
+ {name:'شباك ألمنيوم',art:'win',d:[120,150],opts:['زجاج عادي','زجاج مزدوج','ما أدري، انصحوني']},
+ {name:'باب ألمنيوم',art:'door',d:[90,210],opts:['ألمنيوم','WPC','ما أدري، انصحوني']},
+ {name:'واجهة زجاج',art:'front',d:[400,280],opts:['سكريت شفاف','سكريت مظلل','ما أدري، انصحوني']}];
+const $=i=>document.getElementById(i),f=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const num=v=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،٬]/g,'').replace(/٫/g,'.'));return isFinite(n)&&n>0?n:0};
+const E=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.flat(9).filter(x=>x!=null&&x!==false));return e};
+const WHEN=['بأقرب وقت','خلال شهر','يقارن أسعار بس'],INC=['المواد والتركيب والنقل','المواد فقط بدون تركيب','التركيب فقط'],ST={open:['مفتوح','o'],done:['تم الاختيار','g'],closed:['مسكّر','']};
+function art(a,x,y,w,h){const F='#0c4154',G='#9fd3e3',s=Math.max(2,Math.min(w,h)*.05),R=(X,Y,W,H,c)=>`<rect x="${X}" y="${Y}" width="${Math.max(0,W)}" height="${Math.max(0,H)}" fill="${c}"/>`;
+ if(a==='shade')return `<polygon points="${x},${y+h*.3} ${x+w},${y} ${x+w},${y+h*.16} ${x},${y+h*.46}" fill="#ff8433"/>`+R(x+w*.06,y+h*.4,s,h*.6,F)+R(x+w*.94-s,y+h*.12,s,h*.88,F);
+ if(a==='rail'){let q=R(x,y,w,s*1.4,F)+R(x,y+h-s*1.4,w,s,F);const m=Math.max(4,Math.min(24,Math.round(w/Math.max(h,1)*6)));for(let i=0;i<=m;i++)q+=R(x+i*(w-s)/m,y,s*.8,h,F);return q}
+ if(a==='idoor'){let q=R(x,y,w,h,F);for(let i=0;i<4;i++)q+=R(x+s+i*(w-2*s)/4+s*.3,y+s*1.5,(w-2*s)/4-s*.6,h*.42,'#2b6a80')+R(x+s+i*(w-2*s)/4+s*.3,y+h*.42+s*3,(w-2*s)/4-s*.6,h*.58-s*4.5,'#2b6a80');return q+`<circle cx="${x+w-s*1.6}" cy="${y+h*.47}" r="${s*.9}" fill="#ff8433"/>`}
+ if(a==='guard'){let q=R(x,y,w,h,'#9fd3e3')+R(x,y,w,s,F)+R(x,y+h-s,w,s,F)+R(x,y+h/2-s/2,w,s,F);for(let i=0;i<=6;i++)q+=R(x+i*(w-s*.8)/6,y,s*.8,h,F);return q}
+ if(a==='fence'){let q=R(x,y,s,h,F)+R(x+w-s,y,s,h,F);for(let i=0;i<7;i++)q+=R(x,y+i*h/7+h*.01,w,h/7*.72,'#2b6a80');return q}
+ if(a==='steps'){let q='';for(let i=0;i<6;i++)q+=R(x+i*w/6,y+h-(i+1)*h/6,w/6+1,(i+1)*h/6,i%2?'#2b6a80':F);return q}
+ let o=R(x,y,w,h,F);const n=a==='win'?2:a==='front'?4:1,cw=(w-s*(n+1))/n;
+ if(a==='door')return o+R(x+s,y+s,w-2*s,h*.55,G)+R(x+s,y+h*.55+2*s,w-2*s,h*.45-3*s,'#2b6a80')+`<circle cx="${x+w-s*2.2}" cy="${y+h*.62}" r="${s*.8}" fill="#ff8433"/>`;
+ for(let i=0;i<n;i++)o+=R(x+s+i*(cw+s),y+s,cw,h-2*s,G);return o}
+let D={user:null},k=0,cart=[],mode='home',role='c',busy=false,last=0;
+try{cart=JSON.parse(sessionStorage.getItem('cart'))||[]}catch{}
+async function api(op,b={}){if(busy)return false;busy=true;$('msg').textContent='';try{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,...b})}),j=await r.json();if(!r.ok){if(r.status===401&&D.user){D={user:null};mode='login'}throw Error(j.error||'صار خلل')}D=j;last=Date.now();return j}
+ catch(e){$('msg').textContent=e instanceof TypeError||e instanceof SyntaxError?'ما فيه اتصال. جرب مرة ثانية.':e.message;$('msg').scrollIntoView({block:'center'});return false}finally{busy=false}}
+const go=m=>{mode=m;$('msg').textContent='';draw();scrollTo(0,0)};
+const btn=(t,fn,c='')=>E('button',{className:c,onclick:fn},t),fld=(t,i,p={})=>E('label',{},t,E('input',{id:i,...p}));
+// زر يحتاج ضغطتين للأفعال اللي ما ترجع
+const sure=(t,t2,fn,c='')=>{const b=btn(t,()=>{if(b.dataset.y)return fn();b.dataset.y=1;b.textContent=t2;setTimeout(()=>{delete b.dataset.y;b.textContent=t},5000)},c);return b};
+const act=async(op,b,after)=>{const r=await api(op,b);if(r){after?.(r);draw()}else if(!D.user)draw();return r};
+const itemsEl=l=>l.map(a=>{const x=K[a[0]],w=a[2],h=a[3],W=w||x.d[0],H=h||x.d[1],z=Math.min(58/W,58/H),v=E('div',{style:'flex:none'});v.innerHTML=`<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">${art(x.art,32-W*z/2,32-H*z/2,W*z,H*z)}</svg>`;return E('div',{className:'it'},v,E('div',{},E('b',{},`${x.name}، ${x.opts[a[1]]}`),E('div',{className:'mut'},(w?`العرض ${f(w)} سم، الارتفاع ${f(h)} سم`:'يحتاج قياس')+`، العدد ${a[4]}`)))});
+const days=d=>d===1?'يوم واحد':d===2?'يومين':d<=10?d+' أيام':d+' يوم';
+const orderHead=o=>[E('div',{className:'row'},E('h3',{},'طلب رقم '+o.id.slice(1)),E('span',{className:'tag '+ST[o.status][1]},ST[o.status][0])),itemsEl(o.items),E('p',{className:'mut'},[o.hood,WHEN[o.when],o.note].filter(Boolean).join('، '))];
+const offerEl=x=>[E('div',{className:'mut'},`يشمل ${INC[x.inc]}`),E('div',{className:'mut'},`المدة: ${days(x.days)}${x.warr?'، الضمان '+x.warr:''}`),x.note&&E('div',{className:'mut'},x.note)];
+const contact=(n,p)=>E('div',{style:'margin-top:10px'},E('b',{},`${n}: `),E('bdi',{},p),E('a',{className:'btn hot',style:'margin-top:8px',target:'_blank',rel:'noopener',href:'https://wa.me/966'+p.slice(1)},'كلمه واتساب'));
+
+function auth(){const up=mode==='signup',w=role==='w';return E('section',{},E('h2',{},up?(w?'سجّل ورشتك':'حساب عميل جديد'):'تسجيل الدخول'),cart.length&&!w?E('p',{className:'mut',style:'margin-bottom:10px'},'طلبك محفوظ، وتقدر تنشره بعد الدخول.'):null,
+ up&&E('div',{className:'two',style:'margin-bottom:12px'},[['c','عميل'],['w','ورشة']].map(([r,t])=>E('button',{'aria-pressed':role===r,className:role===r?'hot':'',onclick(){role=r;draw()}},t))),
+ E('form',{className:'st',onsubmit(e){e.preventDefault();act(up?'signup':'login',{role,name:$('nm')?.value,spec:$('sp')?.value,phone:$('ph').value,pass:$('pw').value},()=>{mode=D.user.role==='c'&&cart.length?'new':'home'})}},
+  up&&fld(w?'اسم الورشة':'اسمك','nm',{autocomplete:'name',maxLength:60}),up&&w&&fld('وش تشتغل؟ (حدادة، ألمنيوم، مظلات)','sp',{maxLength:120}),fld('رقم الجوال (واتساب)','ph',{type:'tel',inputMode:'tel',autocomplete:'username',placeholder:'05xxxxxxxx',dir:'ltr'}),fld(up?'كلمة مرور جديدة (8 خانات أو أكثر)':'كلمة المرور','pw',{type:'password',autocomplete:up?'new-password':'current-password'}),
+  E('button',{className:'hot'},up?'سجّل':'ادخل')),
+ E('div',{className:'row',style:'margin-top:8px'},btn(up?'عندي حساب':'حساب جديد',()=>go(up?'login':'signup'),'link'),!up&&E('span',{className:'mut'},'نسيت كلمة المرور؟ كلمنا واتساب')))}
+
+const client=()=>E('section',{},E('div',{className:'row',style:'margin-bottom:14px'},E('h2',{style:'margin:0'},'طلباتي'),E('button',{className:'hot',style:'width:auto',onclick:()=>go('new')},'طلب جديد')),!D.orders.length&&E('p',{className:'mut'},'ما عندك طلبات للحين. ابدأ بطلب جديد.'),
+ D.orders.map(o=>E('div',{className:'card'},orderHead(o),E('h3',{style:'margin-top:14px'},o.offers.length?`العروض (${o.offers.length})`:'العروض'),!o.offers.length&&E('p',{className:'mut'},o.status==='open'?'ما وصلك عرض للحين. ارجع هنا وشيّك.':'ما فيه عروض.'),
+  o.offers.map(x=>E('div',{className:'card'+(x.win?' win':''),style:'margin:8px 0 0'},E('div',{className:'row'},E('b',{},x.shop),E('span',{className:'big'},f(x.price)+' ريال')),offerEl(x),x.win&&contact('اخترت هذي الورشة',x.phone),o.status==='open'&&E('div',{style:'margin-top:10px'},sure('اختر هذا العرض','أكيد؟ بيوصل رقمك للورشة',()=>act('accept',{id:x.id,at:x.at}))))),
+  o.status==='open'&&sure('سكّر الطلب','أكيد تسكّره؟',()=>act('close',{id:o.id}),'link'))));
+
+function shopView(){if(D.user.status!=='ok')return E('section',{},E('h2',{},'حسابك ينتظر الموافقة'),E('p',{},'نراجع كل ورشة قبل ما تشوف الطلبات. كلمنا واتساب من رقمك المسجل عشان نفعّل حسابك.'),E('a',{className:'btn hot',style:'margin-top:12px',target:'_blank',rel:'noopener',href:'https://wa.me/966553040516?text='+encodeURIComponent('السلام عليكم، سجلت ورشتي: '+D.user.name)},'كلمنا واتساب'));
+ const won=D.orders.filter(o=>o.won),open=D.orders.filter(o=>!o.won&&o.status==='open'),old=D.orders.filter(o=>!o.won&&o.status!=='open');
+ const form=o=>{const m=o.mine||{},i=s=>s+o.id;return E('details',{open:false},E('summary',{},E('b',{},o.mine?'عدّل عرضك':'أعط عرضك')),E('form',{className:'st',onsubmit(e){e.preventDefault();act('offer',{id:o.id,price:$(i('p')).value,inc:$(i('i')).selectedIndex,days:$(i('d')).value,warr:$(i('w')).value,note:$(i('n')).value},()=>{setTimeout(()=>{$('msg').textContent='وصل عرضك للعميل.'},0)})}},
+  fld('السعر الكامل بالريال',i('p'),{inputMode:'decimal',value:m.price??''}),E('label',{},'السعر يشمل',(()=>{const s=E('select',{id:i('i')},INC.map(t=>E('option',{},t)));s.selectedIndex=m.inc||0;return s})()),fld('مدة التنفيذ بالأيام',i('d'),{inputMode:'numeric',value:m.days??''}),fld('الضمان',i('w'),{placeholder:'مثال: سنة',value:m.warr||'',maxLength:60}),fld('ملاحظات (السماكة، الدهان، يحتاج معاينة)',i('n'),{value:m.note||'',maxLength:300}),E('button',{className:'hot'},o.mine?'احفظ التعديل':'أرسل العرض')))};
+ const mine=o=>o.mine&&E('div',{style:'margin-top:8px'},E('div',{className:'row'},E('b',{},'عرضك'),E('span',{className:'big'},f(o.mine.price)+' ريال')),offerEl(o.mine));
+ return E('div',{},won.length?E('section',{},E('h2',{},'طلبات اختارك فيها العميل'),won.map(o=>E('div',{className:'card win'},orderHead(o),mine(o),o.phone&&contact(o.client,o.phone)))):null,
+ E('section',{},E('h2',{},`طلبات مفتوحة (${open.length})`),!open.length&&E('p',{className:'mut'},'ما فيه طلبات الحين. ارجع هنا وشيّك.'),open.map(o=>E('div',{className:'card'},orderHead(o),mine(o),form(o)))),old.length?E('section',{},E('h2',{},'طلبات انتهت'),old.map(o=>E('div',{className:'card'},orderHead(o),mine(o)))):null)}
+
+function admin(){const A=D.admin,P=A.shops.filter(x=>x.status==='pending'),person=x=>[E('b',{},x.name),E('div',{className:'mut'},E('bdi',{},x.phone),x.spec?'، '+x.spec:'')],
+ tools=x=>E('div',{className:'two',style:'margin-top:10px'},x.status==='ok'?sure('أوقف الحساب','أكيد؟',()=>act('status',{id:x.id,to:'blocked'})):btn(x.status==='pending'?'وافق':'فعّله',()=>act('status',{id:x.id,to:'ok'}),'hot'),x.status==='pending'?sure('ارفض','أكيد؟',()=>act('status',{id:x.id,to:'blocked'})):sure('كلمة مرور جديدة','أكيد تغيّرها؟',()=>act('reset',{id:x.id},r=>setTimeout(()=>{$('msg').textContent=`كلمة المرور المؤقتة لـ${x.name}: ${r.temp}`;scrollTo(0,0)},0))));
+ const list=(t,l)=>E('section',{},E('h2',{},`${t} (${l.length})`),l.map(x=>E('div',{className:'card'},person(x),x.offers!=null&&x.status!=='pending'?E('div',{className:'mut'},`العروض: ${x.offers}`):null,tools(x))));
+ return E('div',{},P.length?list('ورش تنتظر موافقتك',P):E('section',{},E('p',{className:'mut'},'ما فيه ورش تنتظر الموافقة.')),E('section',{},E('h2',{},`الطلبات (${A.orders.length})`),A.orders.map(o=>E('div',{className:'card'},orderHead(o),E('p',{className:'mut'},`العميل: ${o.client||''}، العروض: ${o.offers}`),o.status==='open'&&sure('سكّر الطلب','أكيد؟',()=>act('close',{id:o.id}),'link')))),list('الورش',A.shops.filter(x=>x.status!=='pending')),list('العملاء',A.clients))}
+
+const account=()=>E('section',{className:'stack'},E('h2',{},'حسابي'),E('form',{className:'st',onsubmit(e){e.preventDefault();act('pass',{old:$('o1').value,pass:$('p1').value},()=>{mode='home';setTimeout(()=>{$('msg').textContent='تغيّرت كلمة المرور.'},0)})}},fld('كلمة المرور الحالية','o1',{type:'password',autocomplete:'current-password'}),fld('كلمة المرور الجديدة','p1',{type:'password',autocomplete:'new-password'}),E('button',{},'غيّر كلمة المرور')),btn('تسجيل الخروج',()=>act('logout',{},()=>{mode='home'})),
+ E('details',{},E('summary',{},'حذف الحساب'),E('p',{className:'mut'},'ينحذف حسابك وطلباتك وعروضك، وما ترجع.'),E('div',{className:'st',style:'margin-top:10px'},fld('كلمة المرور','o2',{type:'password',autocomplete:'current-password'}),sure('احذف حسابي','أكيد؟ ما يرجع',()=>act('remove',{old:$('o2').value},()=>{mode='home'})))));
+
+function draw(){const u=D.user;if(!u&&['new','account','admin'].includes(mode))mode='home';if(u&&['login','signup'].includes(mode))mode='home';
+ const tab=(t,m)=>E('button',{onclick:()=>go(m),style:mode===m?'outline:2px solid #ff8433':''},t);
+ $('nav').replaceChildren(E('span',{style:'display:flex;gap:6px'},...(u?[u.admin&&tab('الإدارة','admin'),mode!=='home'&&tab('الرئيسية','home'),tab('حسابي','account')].filter(Boolean):[mode==='home'?tab('دخول','login'):tab('الرئيسية','home')])));
+ const form=mode==='new'||(!u&&mode==='home');$('hero').hidden=!(!u&&mode==='home');$('cust').hidden=!form;
+ $('app').replaceChildren(...(!u&&mode==='home'?[E('section',{style:'border-top:1px solid var(--line);margin-top:30px'},E('h2',{},'عندك ورشة في عنيزة؟'),E('p',{style:'margin-bottom:12px'},'سجّل وشوف طلبات العملاء بمقاساتها، وأعط سعرك. التسجيل مجاني في فترة التجربة.'),btn('سجّل ورشتك',()=>{role='w';go('signup')}))]:mode==='login'||mode==='signup'?[auth()]:mode==='account'?[account()]:mode==='admin'&&D.admin?[admin()]:mode==='new'?[]:u?[u.role==='w'?shopView():client(),btn('حدّث الصفحة',()=>act('me'))]:[]));
+ if(form){pick(k);show()}}
+$('kinds').innerHTML=K.map((x,i)=>`<button data-i="${i}"><svg viewBox="0 0 44 44" aria-hidden="true">${x.art==='win'?art('win',5,7,34,30):x.art==='door'?art('door',11,2,22,40):x.art==='front'?art('front',1,9,42,26):x.art==='idoor'?art('idoor',11,2,22,40):x.art==='guard'?art('guard',6,5,32,34):art(x.art,3,9,38,27)}</svg>${x.name}</button>`).join('');
+function now(){const u=$('unk').checked,w=num($('wd').value),h=num($('ht').value),n=Math.floor(num($('n').value));if(!n||n>500)return{e:'اكتب العدد'};if(!u){if(!w||!h)return{e:'اكتب العرض والارتفاع، أو اختر «ما أعرف المقاس»'};if(w<20||h<20)return{e:'المقاس بالسنتيمتر، مثل 120'};if(w>5000||h>5000)return{e:'المقاس كبير، تأكد إنه بالسنتيمتر'}}return{a:[k,+$('opt').value||0,u?0:w,u?0:h,n]}}
+function pic(){const x=K[k],w0=num($('wd').value),h0=num($('ht').value),w=w0||x.d[0],h=h0||x.d[1],W=$('pic').clientWidth||340,H=210,s=Math.min((W-90)/w,(H-62)/h),a=w*s,b=h*s,X=(W-a)/2,Y=(H-26-b)/2;$('pic').setAttribute('viewBox',`0 0 ${W} ${H}`);$('pic').innerHTML=art(x.art,X,Y,a,b)+`<g font-family="Alexandria,Tahoma" font-size="14" fill="#0d1f26" text-anchor="middle"><text x="${W/2}" y="${Y+b+20}">${w0?f(w0)+' سم':'العرض'}</text><text transform="translate(${X-10} ${Y+b/2}) rotate(-90)">${h0?f(h0)+' سم':'الارتفاع'}</text></g>`}
+function calc(){const c=now(),u=$('unk').checked;$('wd').disabled=$('ht').disabled=u;$('how').textContent=c.e||'';$('add').disabled=!!c.e;$('pic').style.display=u?'none':'block';if(!u)pic()}
+function pick(i){const ch=i!==k||!$('opt').options.length;k=i;$('wd').placeholder='مثال '+K[i].d[0];$('ht').placeholder='مثال '+K[i].d[1];document.querySelectorAll('#kinds button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(ch)$('opt').replaceChildren(...K[i].opts.map((o,j)=>E('option',{value:j},o)));calc()}
+function show(){$('order').hidden=!cart.length;$('cart').replaceChildren(...cart.map((a,i)=>E('div',{className:'c'},itemsEl([a]),btn('حذف',()=>{cart.splice(i,1);show()}))));$('post').textContent=D.user?'انشر الطلب للورش':'التالي: سجّل وانشر الطلب';try{sessionStorage.setItem('cart',JSON.stringify(cart))}catch{}}
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};['wd','ht','n','opt','unk'].forEach(i=>$(i).oninput=calc);
+$('add').onclick=()=>{const c=now();if(c.e)return;if(cart.length>=20)return;cart.push(c.a);show();$('order').scrollIntoView({block:'start'})};
+$('post').onclick=async()=>{if(!D.user){role='c';return go('signup')}if(await api('order',{items:cart,hood:$('hood').value,when:$('when').selectedIndex,note:$('note').value})){cart=[];$('note').value='';go('home');$('msg').textContent='انتشر طلبك للورش. العروض بتطلع هنا.'}else if(!D.user)draw()};
+addEventListener('resize',()=>{if(!$('cust').hidden)pic()});
+addEventListener('visibilitychange',()=>{if(!document.hidden&&D.user&&mode==='home'&&Date.now()-last>6e4&&!document.querySelector('details[open]'))act('me')});
+api('me').then(()=>draw())}</script></body></html>
