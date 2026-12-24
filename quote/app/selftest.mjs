@@ -14,7 +14,7 @@ try {
   assert.equal((await call({}, { op: 'login', phone: '0500000001', pass: 'wrong-pass' })).st, 401);
   assert.equal((await call(c, { op: 'order', items: [[0, 0, 110, 220, 1]], hood: 'فحص', when: 0, note: '' })).orders.length, 1);
   const shop = (await call(a, { op: 'me' })).admin.shops[0]; assert.equal(shop.status, 'pending');
-  await call(a, { op: 'status', id: shop.id, to: 'ok' });
+  assert.equal((await call(a, { op: 'status', id: shop.id, to: 'ok' })).st, 200);
   await new Promise(r => setTimeout(r, 5200));
   const o = (await call(w, { op: 'me' })).orders[0]; assert.ok(o && !o.phone && !o.client);
   assert.equal((await call(w, { op: 'offer', id: o.id, price: 1800, inc: 0, days: 7, warr: '', note: '' })).st, 200);

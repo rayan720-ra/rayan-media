@@ -4,6 +4,8 @@ const FILE = process.env.STATE_FILE || 'state.json', KINDS = [4, 3, 5, 3, 4, 3, 
 const empty = () => ({ v: 1, seq: 1000, secret: randomBytes(32).toString('hex'), users: {}, orders: {}, offers: {} });
 class Bad extends Error { constructor(m, code = 400) { super(m); this.code = code; } }
 
+// الردود المضغوطة ترجع رقم نسخة ضعيف W/".." ولا يقبله شرط الكتابة
+const strong = t => t?.replace(/^W\//, '');
 let blob, mem = null, cache = null, cacheAt = 0;
 async function load(fresh) {
   if (process.env.LOCAL_TEST) return mem ? { s: structuredClone(mem), etag: 'x' } : { s: empty(), etag: null };
@@ -11,7 +13,7 @@ async function load(fresh) {
   blob ??= await import('@vercel/blob');
   const r = await blob.get(FILE, { access: 'private', useCache: false });
   if (!r) return { s: empty(), etag: null };
-  cache = { s: JSON.parse(await new Response(r.stream).text()), etag: r.blob.etag }; cacheAt = Date.now();
+  cache = { s: JSON.parse(await new Response(r.stream).text()), etag: strong(r.blob.etag) }; cacheAt = Date.now();
   return { s: structuredClone(cache.s), etag: cache.etag };
 }
 async function save(s, etag) {
@@ -25,6 +27,7 @@ async function change(fn) {
     try { await save(s, etag); return { s, out }; }
     catch (e) {
       const clash = e?.name === 'BlobPreconditionFailedError' || e instanceof blob.BlobPreconditionFailedError || (!etag && /exist/i.test(e?.message));
+      console.log('write retry', i, etag);
       if (!clash || i > 5) throw e;
       await new Promise(r => setTimeout(r, 60 + Math.random() * 200 * (i + 1)));
     }
