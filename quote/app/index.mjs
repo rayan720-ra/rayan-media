@@ -66,7 +66,7 @@ function view(s, u) {
   const O = Object.values(s.orders).sort((a, b) => b.at - a.at), F = Object.values(s.offers), admin = isAdmin(u);
   const base = o => ({ id: o.id, items: o.items, hood: o.hood, when: o.when, note: o.note, at: o.at, status: o.status });
   const off = f => ({ id: f.id, price: f.price, inc: f.inc, days: f.days, warr: f.warr, note: f.note, at: f.at });
-  const r = { user: { name: u.name, role: u.role, status: u.status, admin } };
+  const r = { user: { id: u.id, name: u.name, role: u.role, status: u.status, admin } };
   if (u.role === 'c') r.orders = O.filter(o => o.u === u.id).map(o => ({ ...base(o), offers: F.filter(f => f.o === o.id && s.users[f.w]?.status === 'ok').sort((a, b) => a.price - b.price).map(f => ({ ...off(f), shop: s.users[f.w].name, win: o.win === f.id, ...(o.win === f.id ? { phone: s.users[f.w].phone } : {}) })) }));
   if (u.role === 'w') r.orders = u.status !== 'ok' ? [] : O.map(o => ({ o, f: F.find(f => f.o === o.id && f.w === u.id) })).filter(({ o, f }) => o.status === 'open' || f).slice(0, 100).map(({ o, f }) => {
     const won = !!f && o.win === f.id, c = s.users[o.u];

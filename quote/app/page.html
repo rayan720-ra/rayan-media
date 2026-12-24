@@ -67,13 +67,13 @@ function art(a,x,y,w,h){const F='#0c4154',G='#9fd3e3',s=Math.max(2,Math.min(w,h)
  for(let i=0;i<n;i++)o+=R(x+s+i*(cw+s),y+s,cw,h-2*s,G);return o}
 let D={user:null},k=0,cart=[],mode='home',role='c',busy=false,last=0;
 try{cart=JSON.parse(sessionStorage.getItem('cart'))||[]}catch{}
-async function api(op,b={}){if(busy)return false;busy=true;$('msg').textContent='';try{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,...b})}),j=await r.json();if(!r.ok){if(r.status===401&&D.user){D={user:null};mode='login'}throw Error(j.error||'صار خلل')}D=j;last=Date.now();return j}
+async function api(op,b={}){if(busy)return false;busy=true;$('msg').textContent='';try{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,...b})}),j=await r.json();if(!r.ok){if(r.status===401&&D.user){D={user:null};mode='login';draw()}throw Error(j.error||'صار خلل')}D=j;last=Date.now();return j}
  catch(e){$('msg').textContent=e instanceof TypeError||e instanceof SyntaxError?'ما فيه اتصال. جرب مرة ثانية.':e.message;$('msg').scrollIntoView({block:'center'});return false}finally{busy=false}}
 const go=m=>{mode=m;$('msg').textContent='';draw();scrollTo(0,0)};
 const btn=(t,fn,c='')=>E('button',{className:c,onclick:fn},t),fld=(t,i,p={})=>E('label',{},t,E('input',{id:i,...p}));
 // زر يحتاج ضغطتين للأفعال اللي ما ترجع
 const sure=(t,t2,fn,c='')=>{const b=btn(t,()=>{if(b.dataset.y)return fn();b.dataset.y=1;b.textContent=t2;setTimeout(()=>{delete b.dataset.y;b.textContent=t},5000)},c);return b};
-const act=async(op,b,after)=>{const r=await api(op,b);if(r){after?.(r);draw()}else if(!D.user)draw();return r};
+const act=async(op,b,after)=>{const r=await api(op,b);if(r){after?.(r);draw()}return r};
 const itemsEl=l=>l.map(a=>{const x=K[a[0]],w=a[2],h=a[3],W=w||x.d[0],H=h||x.d[1],z=Math.min(58/W,58/H),v=E('div',{style:'flex:none'});v.innerHTML=`<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">${art(x.art,32-W*z/2,32-H*z/2,W*z,H*z)}</svg>`;return E('div',{className:'it'},v,E('div',{},E('b',{},`${x.name}، ${x.opts[a[1]]}`),E('div',{className:'mut'},(w?`العرض ${f(w)} سم، الارتفاع ${f(h)} سم`:'يحتاج قياس')+`، العدد ${a[4]}`)))});
 const days=d=>d===1?'يوم واحد':d===2?'يومين':d<=10?d+' أيام':d+' يوم';
 const orderHead=o=>[E('div',{className:'row'},E('h3',{},'طلب رقم '+o.id.slice(1)),E('span',{className:'tag '+ST[o.status][1]},ST[o.status][0])),itemsEl(o.items),E('p',{className:'mut'},[o.hood,WHEN[o.when],o.note].filter(Boolean).join('، '))];
@@ -105,7 +105,7 @@ function admin(){const A=D.admin,P=A.shops.filter(x=>x.status==='pending'),perso
  const list=(t,l)=>E('section',{},E('h2',{},`${t} (${l.length})`),l.map(x=>E('div',{className:'card'},person(x),x.offers!=null&&x.status!=='pending'?E('div',{className:'mut'},`العروض: ${x.offers}`):null,tools(x))));
  return E('div',{},P.length?list('ورش تنتظر موافقتك',P):E('section',{},E('p',{className:'mut'},'ما فيه ورش تنتظر الموافقة.')),E('section',{},E('h2',{},`الطلبات (${A.orders.length})`),A.orders.map(o=>E('div',{className:'card'},orderHead(o),E('p',{className:'mut'},`العميل: ${o.client||''}، العروض: ${o.offers}`),o.status==='open'&&sure('سكّر الطلب','أكيد؟',()=>act('close',{id:o.id}),'link')))),list('الورش',A.shops.filter(x=>x.status!=='pending')),list('العملاء',A.clients))}
 
-const account=()=>E('section',{className:'stack'},E('h2',{},'حسابي'),E('form',{className:'st',onsubmit(e){e.preventDefault();act('pass',{old:$('o1').value,pass:$('p1').value},()=>{mode='home';setTimeout(()=>{$('msg').textContent='تغيّرت كلمة المرور.'},0)})}},fld('كلمة المرور الحالية','o1',{type:'password',autocomplete:'current-password'}),fld('كلمة المرور الجديدة','p1',{type:'password',autocomplete:'new-password'}),E('button',{},'غيّر كلمة المرور')),btn('تسجيل الخروج',()=>act('logout',{},()=>{mode='home'})),
+const account=()=>E('section',{className:'stack'},E('h2',{},'حسابي'),E('p',{},D.user.name,E('br'),E('span',{className:'mut'},'رقم الحساب: ',E('bdi',{id:'uid',style:'user-select:all'},D.user.id))),E('form',{className:'st',onsubmit(e){e.preventDefault();act('pass',{old:$('o1').value,pass:$('p1').value},()=>{mode='home';setTimeout(()=>{$('msg').textContent='تغيّرت كلمة المرور.'},0)})}},fld('كلمة المرور الحالية','o1',{type:'password',autocomplete:'current-password'}),fld('كلمة المرور الجديدة','p1',{type:'password',autocomplete:'new-password'}),E('button',{},'غيّر كلمة المرور')),btn('تسجيل الخروج',()=>act('logout',{},()=>{mode='home'})),
  E('details',{},E('summary',{},'حذف الحساب'),E('p',{className:'mut'},'ينحذف حسابك وطلباتك وعروضك، وما ترجع.'),E('div',{className:'st',style:'margin-top:10px'},fld('كلمة المرور','o2',{type:'password',autocomplete:'current-password'}),sure('احذف حسابي','أكيد؟ ما يرجع',()=>act('remove',{old:$('o2').value},()=>{mode='home'})))));
 
 function draw(){const u=D.user;if(!u&&['new','account','admin'].includes(mode))mode='home';if(u&&['login','signup'].includes(mode))mode='home';
@@ -122,7 +122,7 @@ function pick(i){const ch=i!==k||!$('opt').options.length;k=i;$('wd').placeholde
 function show(){$('order').hidden=!cart.length;$('cart').replaceChildren(...cart.map((a,i)=>E('div',{className:'c'},itemsEl([a]),btn('حذف',()=>{cart.splice(i,1);show()}))));$('post').textContent=D.user?'انشر الطلب للورش':'التالي: سجّل وانشر الطلب';try{sessionStorage.setItem('cart',JSON.stringify(cart))}catch{}}
 $('kinds').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};['wd','ht','n','opt','unk'].forEach(i=>$(i).oninput=calc);
 $('add').onclick=()=>{const c=now();if(c.e)return;if(cart.length>=20)return;cart.push(c.a);show();$('order').scrollIntoView({block:'start'})};
-$('post').onclick=async()=>{if(!D.user){role='c';return go('signup')}if(await api('order',{items:cart,hood:$('hood').value,when:$('when').selectedIndex,note:$('note').value})){cart=[];$('note').value='';go('home');$('msg').textContent='انتشر طلبك للورش. العروض بتطلع هنا.'}else if(!D.user)draw()};
+$('post').onclick=async()=>{if(!D.user){role='c';return go('signup')}if(await api('order',{items:cart,hood:$('hood').value,when:$('when').selectedIndex,note:$('note').value})){cart=[];$('note').value='';go('home');$('msg').textContent='انتشر طلبك للورش. العروض بتطلع هنا.'}};
 addEventListener('resize',()=>{if(!$('cust').hidden)pic()});
 addEventListener('visibilitychange',()=>{if(!document.hidden&&D.user&&mode==='home'&&Date.now()-last>6e4&&!document.querySelector('details[open]'))act('me')});
 draw();fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:'{"op":"me"}'}).then(r=>r.json()).then(j=>{if(j.user&&!D.user){D=j;last=Date.now();draw()}}).catch(()=>{})}</script></body></html>
