@@ -125,4 +125,4 @@ $('add').onclick=()=>{const c=now();if(c.e)return;if(cart.length>=20)return;cart
 $('post').onclick=async()=>{if(!D.user){role='c';return go('signup')}if(await api('order',{items:cart,hood:$('hood').value,when:$('when').selectedIndex,note:$('note').value})){cart=[];$('note').value='';go('home');$('msg').textContent='انتشر طلبك للورش. العروض بتطلع هنا.'}else if(!D.user)draw()};
 addEventListener('resize',()=>{if(!$('cust').hidden)pic()});
 addEventListener('visibilitychange',()=>{if(!document.hidden&&D.user&&mode==='home'&&Date.now()-last>6e4&&!document.querySelector('details[open]'))act('me')});
-api('me').then(()=>draw())}</script></body></html>
+draw();fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:'{"op":"me"}'}).then(r=>r.json()).then(j=>{if(j.user&&!D.user){D=j;last=Date.now();draw()}}).catch(()=>{})}</script></body></html>

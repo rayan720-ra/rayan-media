@@ -1,6 +1,6 @@
 // واجهة خادم منصة عروض الورش. كل البيانات في ملف واحد خاص (Vercel Blob) يُكتب بشرط عدم تغيّره.
 import { randomBytes, scryptSync, timingSafeEqual, createHmac } from 'node:crypto';
-const FILE = 'state.json', KINDS = [4, 3, 5, 3, 4, 3, 3, 3, 3];
+const FILE = process.env.STATE_FILE || 'state.json', KINDS = [4, 3, 5, 3, 4, 3, 3, 3, 3];
 const empty = () => ({ v: 1, seq: 1000, secret: randomBytes(32).toString('hex'), users: {}, orders: {}, offers: {} });
 class Bad extends Error { constructor(m, code = 400) { super(m); this.code = code; } }
 
