@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عرض سعر في دقيقة | RAYAN AI</title>
+<meta name="description" content="أداة مجانية لورش الألمنيوم والحدادة والزجاج: اكتب المقاسات ويطلع لك عرض سعر جاهز للواتساب.">
+<meta property="og:title" content="عرض سعر في دقيقة، مجانًا"><meta property="og:description" content="اكتب المقاسات وسعرك، ويطلع لك العرض جاهز للواتساب. بدون تسجيل.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1c23);--ink:light-dark(#0d1f26,#eef6f8);--mut:light-dark(#51666f,#a5bcc4);--band:light-dark(#0c4154,#0d3443);--line:light-dark(#ccd8dc,#2b4a56);--soft:light-dark(#e8f3f6,#12303b);--hot:#ff8433;--warn:light-dark(#a83a00,#ffb084)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.25;margin:0}h2{font-size:22px}
+.w{max-width:720px;margin:auto;padding:0 16px}section{padding:28px 0}
+input,textarea,select{font:16px Alexandria,Tahoma,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-height:46px}
+button,.btn{font:600 16px Alexandria,Tahoma,sans-serif;min-height:48px;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--soft);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.hot{background:var(--hot);color:#1d0d00}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut)}.mut{color:var(--mut);font-size:14px;margin:6px 0}.warn{color:var(--warn);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:var(--band);color:#fff;padding:26px 0 30px}.top h1{font-size:32px}.top p{margin:6px 0 16px;color:#cfe6ed}.top textarea{min-height:130px;background:#fff;color:#0d1f26;border:0}.top .mut{color:#cfe6ed}</style>
+<div class="top"><div class="w"><h1>عرض سعر في دقيقة</h1><p>لورش الألمنيوم والحدادة والزجاج. اكتب المقاسات وسعرك، ويطلع لك العرض جاهز للواتساب. مجانًا وبدون تسجيل.</p>
+<div class="act"><button class="hot" id="clr">ابدأ عرض جديد</button></div>
+<p class="mut" id="st" role="status">الأرقام الحالية مثال للتجربة، مو أسعار سوق.</p></div></div>
+<main class="w">
+<style>.r{border-bottom:1px solid var(--line);padding:16px 0}.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.g input{padding:9px 6px;text-align:center}.h{display:flex;gap:8px}.h button{flex:none;padding:8px 12px}.sum{display:flex;justify-content:space-between;margin-top:8px;font-size:15px;gap:10px}.sum b{white-space:nowrap}.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;font-size:18px;font-weight:600}.tot b{font-size:32px}</style>
+<section><h2>بنود العرض</h2><div id="rows"></div><div class="act"><button id="add">أضف بند</button></div>
+<div class="tot"><span id="tl">الإجمالي</span><b id="tot"></b></div><p class="mut" id="vt"></p></section>
+<style>#out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:16px;margin-top:12px;overflow-wrap:anywhere}</style>
+<section><h2>العرض الجاهز</h2><label style="margin-top:12px">اسم العميل<input id="client"></label><div id="out"></div>
+<div class="act"><button class="hot" id="copy">انسخ العرض</button><a class="btn" id="wa" target="_blank" rel="noopener">افتحه في واتساب</a></div><p class="mut" id="cs" role="status"></p></section>
+<style>.p{display:grid;grid-template-columns:minmax(0,1fr) 100px 72px 44px;gap:6px;margin-top:8px}.p input,.p select{padding:7px}.p button{padding:0;min-height:46px}.two{display:grid;gap:12px;margin-top:16px}.ck{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px}.ck input{width:22px;min-height:22px}</style>
+<section><h2>أسعارك</h2><p class="mut" id="ps">أسعارك تنحفظ على جوالك أنت، وما توصل لنا.</p><fieldset id="pf" style="border:0;padding:0;margin:0"><div id="prices"></div><div class="act"><button id="padd">أضف خدمة</button></div>
+<div class="two"><label>اسم المؤسسة في العرض<input id="biz"></label><label>شروط تنكتب آخر العرض (الدفعة، مدة التنفيذ، صلاحية العرض)<textarea id="terms" rows="3"></textarea></label><label class="ck"><input type="checkbox" id="vat">أضف ضريبة القيمة المضافة 15%</label></div></fieldset></section></main>
+<style>.cta{background:var(--band);color:#fff;padding:28px 0 36px}.cta p{color:#cfe6ed;margin:8px 0 0}</style>
+<div class="cta"><div class="w"><h2>تبيه يقرأ رسائل عملائك ويجهز العرض لك؟</h2><p>نركّب لك نسخة على خدماتك وأسعارك، وأنت تراجع وترسل. كلمنا واتساب بكلمة «عرض»: <bdi>055 304 0516</bdi></p>
+<div class="act"><a class="btn hot" href="https://wa.me/966553040516?text=%D8%B9%D8%B1%D8%B6" target="_blank" rel="noopener">كلمنا واتساب</a></div><p>RAYAN AI Growth Agency</p></div></div>
+<script>{
+const $=i=>document.getElementById(i),U={m2:'متر مربع',m:'متر طولي',pc:'حبة',job:'مقطوعية'};
+const num=v=>{const n=parseFloat(String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[,،٬]/g,''));return isFinite(n)&&n>0?n:null};
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100,f=n=>r2(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const E=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k);return e};
+let P={at:0,biz:'',terms:'',vat:false,items:[['شبابيك ألمنيوم','m2','300'],['أبواب حديد','m2','400'],['درابزين','m','250'],['زجاج سكريت','m2',''],['مظلات','m2',''],['أبواب WPC','pc',''],['التركيب والنقل','job','']].map(([name,unit,price],i)=>({id:'s'+i,name,unit,price,ex:!!price}))};
+let S={client:'',rows:[{svc:'s0',desc:'شباك ألمنيوم',count:3,w:1.2,h:1.5},{svc:'s6',desc:'التركيب والنقل',count:1,w:'',h:'',price:'200'}]};
+const it=r=>P.items.find(i=>i.id===r.svc);
+function calc(r){const i=it(r),c=num(r.count),w=num(r.w),h=num(r.h);if(!i)return{e:'اختر الخدمة'};let q=c,m='';
+ if(!c)return{e:'ناقص العدد'};
+ if(i.unit==='m2'){if(!w||!h)return{e:'ناقص المقاس'};q=r2(w*h*c);m=`${f(w)}×${f(h)} م`}
+ if(i.unit==='m'){if(!w)return{e:'ناقص الطول'};q=r2(w*c);m=`${f(w)} م`}
+ const p=num(i.unit==='job'?r.price??i.price:i.price);if(!p)return{e:'ناقص السعر',q,m,i};return{q,m,i,p,t:r2(q*p)}}
+const ok=true;
+const loc=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const keep=()=>loc('q-draft',S);
+function saveP(){loc('q-prices',P)}
+function inp(o,k,lab,on){const e=E('input',{value:o[k]??'',inputMode:'decimal'});e.oninput=()=>{o[k]=e.value;on()};return E('label',{},lab,e)}
+function upd(){let t=0,bad=0;const L=[];S.rows.forEach((r,n)=>{const c=calc(r),box=$('rows').children[n]?.querySelector('.sum');
+  if(box){box.textContent='';box.append(E('span',{className:c.e?'warn':'mut'},c.e||`${f(c.q)} ${U[c.i.unit]} × ${f(c.p)} ريال`),E('b',{},c.t?f(c.t)+' ريال':'—'))}
+  if(c.e)bad++;else{t=r2(t+c.t);const cnt=num(r.count),i=c.i;L.push(`${L.length+1}. ${r.desc||i.name}${c.m?`، ${c.m}`:''}${i.unit!=='job'?`، العدد ${f(cnt)}`:''}\n   ${i.unit==='job'?'':`${f(c.q)} ${U[i.unit]} × ${f(c.p)} = `}${f(c.t)} ريال`)}});
+ const v=P.vat?r2(t*.15):0,done=!bad&&S.rows.length;$('tl').textContent=bad?'مجموع البنود المكتملة':'الإجمالي';$('tot').textContent=f(t+v)+' ريال';
+ $('vt').textContent=P.vat?`يشمل ضريبة ${f(v)} ريال`:'بدون ضريبة';
+ S.text=done?[`السلام عليكم${S.client?' '+S.client:''}،`,P.biz.trim()?`عرض سعر من ${P.biz.trim()}`:'عرض سعر','',...L,'',...(P.vat?[`المجموع: ${f(t)} ريال`,`ضريبة القيمة المضافة 15%: ${f(v)} ريال`]:[]),`الإجمالي: ${f(t+v)} ريال`,...(P.terms.trim()?['',P.terms.trim()]:[])].join('\n'):'';
+ $('out').textContent=S.text||(S.rows.length?`باقي ${bad} من ${S.rows.length} بنود ما اكتملت. كمّل المكتوب بالبرتقالي ويطلع العرض هنا.`:'أضف بند ويطلع العرض هنا.');
+ $('copy').disabled=!done;$('wa').hidden=!done;if(done)$('wa').href='https://wa.me/?text='+encodeURIComponent(S.text);keep()}
+function rows(){$('rows').replaceChildren(...S.rows.map((r,n)=>{const i=it(r),d=E('input',{value:r.desc||'',ariaLabel:'وصف البند'});d.oninput=()=>{r.desc=d.value;upd()};
+  const s=E('select',{ariaLabel:'الخدمة'},E('option',{value:''},'اختر الخدمة'),...P.items.map(x=>E('option',{value:x.id},x.name||'خدمة بدون اسم')));s.value=i?r.svc:'';s.onchange=()=>{r.svc=s.value;rows()};
+  const g=E('div',{className:'g'},inp(r,'count','العدد',upd));if(i&&i.unit==='m2')g.append(inp(r,'w','العرض م',upd),inp(r,'h','الارتفاع م',upd));if(i&&i.unit==='m')g.append(inp(r,'w','الطول م',upd));
+  if(i&&i.unit==='job'){r.price??=i.price;g.append(inp(r,'price','السعر',upd))}else if(i){const p=inp(i,'price','السعر',()=>{i.ex=false;saveP();prices();upd()});p.lastChild.disabled=!ok;g.append(p)}
+  return E('div',{className:'r'},E('div',{className:'h'},d,E('button',{onclick(){S.rows.splice(n,1);rows()}},'حذف')),E('div',{style:'margin-top:8px'},s),g,E('div',{className:'sum'}))}));
+ upd()}
+function prices(){$('prices').replaceChildren(...P.items.map((x,n)=>{const a=E('input',{value:x.name,ariaLabel:'اسم الخدمة',placeholder:'اسم الخدمة'}),u=E('select',{ariaLabel:'الوحدة'},...Object.entries(U).map(([k,v])=>E('option',{value:k},v))),p=E('input',{value:x.price,ariaLabel:'السعر بالريال',placeholder:'السعر',inputMode:'decimal'});u.value=x.unit;
+  a.oninput=()=>{x.name=a.value;saveP()};a.onchange=rows;u.onchange=()=>{x.unit=u.value;saveP();rows()};p.oninput=()=>{x.price=p.value;x.ex=false;saveP()};p.onchange=rows;
+  return E('div',{className:'p'},a,u,p,E('button',{ariaLabel:'حذف '+x.name,onclick(){P.items.splice(n,1);saveP();prices();rows()}},'×'))}));$('biz').value=P.biz;$('terms').value=P.terms;$('vat').checked=P.vat}
+const fill=()=>{$('client').value=S.client;rows()};
+$('client').oninput=e=>{S.client=e.target.value;upd()};
+$('biz').oninput=e=>{P.biz=e.target.value;saveP();upd()};$('terms').oninput=e=>{P.terms=e.target.value;saveP();upd()};$('vat').onchange=e=>{P.vat=e.target.checked;saveP();upd()};
+$('add').onclick=()=>{S.rows.push({svc:'',desc:'',count:1,w:'',h:''});rows()};$('padd').onclick=()=>{P.items.push({id:'s'+Date.now(),name:'',unit:'m2',price:''});saveP();prices();rows()};
+$('clr').onclick=()=>{P.items.forEach(x=>{if(x.ex){x.price='';x.ex=false}});saveP();prices();S={client:'',rows:[{svc:'',desc:'',count:1,w:'',h:''}]};$('st').textContent='اختر الخدمة واكتب المقاس.';fill();$('rows').scrollIntoView({block:'center'})};
+const cp=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='تم النسخ'}catch{$('cs').textContent='ما قدرت أنسخ. ظلّل النص وانسخه بيدك.'}};
+$('copy').onclick=e=>cp(S.text,e.target).then(()=>setTimeout(()=>$('copy').textContent='انسخ العرض',1800));
+const lp=loc('q-prices');if(lp?.items)P=lp;const ld=loc('q-draft');if(ld?.rows)S=ld;
+prices();fill();
+}</script></body></html>
